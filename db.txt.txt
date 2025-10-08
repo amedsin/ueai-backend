@@ -1,0 +1,98 @@
+CREATE TABLE usuario(
+    id int NOT null PRIMARY key AUTO_INCREMENT,
+    nombres varchar(50),
+    ap_paterno varchar(30),
+    ap_materno varchar(30),
+    ci varchar(20),
+    foto text,
+    correo varchar(30),
+    pass varchar(20),
+    fecha varchar(30),
+    tipo varchar(30)    
+)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE usuario(
+    id int NOT null PRIMARY key AUTO_INCREMENT,
+    nombres varchar(50),
+    ap_paterno varchar(30),
+    ap_materno varchar(30),
+    ci varchar(20),
+    foto text,
+    correo varchar(30),
+    pass varchar(20),
+    fecha varchar(30),
+    tipo varchar(30),
+    id_tutor int,
+    CONSTRAINT id_tutor_fk FOREIGN KEY(id_tutor) REFERENCES usuario(id)
+);
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE curso(
+    id_curso int not null PRIMARY KEY AUTO_INCREMENT,
+    nombre_curso varchar(50),
+    id_maestro int,
+    CONSTRAINT id_maestro_fk FOREIGN KEY(id_maestro) REFERENCES usuario(id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+
+
+
+CREATE TABLE inscrito(
+    id_inscrito int not null PRIMARY KEY AUTO_INCREMENT,
+    id_est int,
+    id_curso int,
+    nota varchar(5),
+    fecha varchar(20),
+    CONSTRAINT id_est_fk FOREIGN KEY(id_est) REFERENCES usuario(id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT id_curso_fk FOREIGN KEY(id_curso) REFERENCES curso(id_curso) ON DELETE CASCADE on UPDATE CASCADE
+);
+
+CREATE TABLE actividad(
+    id int NOT null PRIMARY KEY AUTO_INCREMENT,
+    id_curso int,
+    nombre varchar(40),
+    descripcion varchar(100),
+    fecha varchar(30),
+    CONSTRAINT id_curso_fk FOREIGN KEY(id_curso)REFERENCES curso(id_curso) ON DELETE CASCADE ON UPDATE CASCADE
+);
+CREATE TABLE tarea(
+    id_tarea int NOT null PRIMARY KEY AUTO_INCREMENT,
+    id_curso int,
+    nombre varchar(40),
+    pondera_nota varchar(10),
+    fecha_entrega varchar(30),
+    CONSTRAINT id_curso_fkt FOREIGN KEY(id_curso)REFERENCES curso(id_curso) ON DELETE CASCADE ON UPDATE CASCADE
+);
+CREATE TABLE nota_tarea(
+    id int NOT null PRIMARY KEY AUTO_INCREMENT,
+    id_inscrito_nt int,
+    id_tarea_nt int,
+    nota varchar(10),
+    CONSTRAINT id_inscrito_fknt FOREIGN KEY(id_inscrito_nt) REFERENCES inscrito(id_inscrito) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT id_tarea_fknt FOREIGN KEY(id_tarea_nt) REFERENCES tarea(id_tarea) ON DELETE CASCADE ON UPDATE CASCADE
+)
